@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Deep navy dark background */
+    --background: 222 45% 6%;
+    --foreground: 43 20% 95%;
+    --card: 222 40% 9%;
+    --card-foreground: 43 20% 95%;
+    --popover: 222 40% 9%;
+    --popover-foreground: 43 20% 95%;
+    /* Gold primary */
+    --primary: 43 72% 52%;
+    --primary-foreground: 222 45% 6%;
+    /* Silver/muted */
+    --secondary: 222 25% 16%;
+    --secondary-foreground: 43 20% 90%;
+    --muted: 222 30% 12%;
+    --muted-foreground: 222 15% 60%;
+    /* Bright gold accent */
+    --accent: 43 90% 62%;
+    --accent-foreground: 222 45% 6%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 43 20% 95%;
+    --success: 142 72% 40%;
+    --success-foreground: 43 20% 95%;
+    --border: 222 25% 16%;
+    --input: 222 25% 16%;
+    --ring: 43 72% 52%;
+    --radius: 0.75rem;
+    /* Silver accent */
+    --silver: 220 12% 72%;
+    --chart-1: 43 72% 52%;
+    --chart-2: 43 90% 62%;
+    --chart-3: 38 80% 48%;
+    --chart-4: 50 75% 58%;
+    --chart-5: 35 70% 44%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, hsl(43 72% 52% / 0.12), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 50%, hsl(43 90% 62% / 0.06), transparent),
+      radial-gradient(ellipse 60% 40% at 0% 80%, hsl(222 45% 12% / 0.8), transparent);
+    background-attachment: fixed;
+  }
+  ::selection {
+    @apply bg-primary/30 text-foreground;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  .glass-card {
+    background: hsl(222 40% 9% / 0.85);
+    @apply backdrop-blur-xl border border-white/10 rounded-xl;
+  }
+  .glass-gold {
+    background: hsl(43 72% 52% / 0.08);
+    @apply backdrop-blur-xl border border-primary/25 rounded-xl;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent;
+    background-size: 200% auto;
+  }
+  .gradient-text-silver {
+    background: linear-gradient(135deg, #d4a843 0%, #f0c040 40%, #e8d5a3 60%, #b8960c 100%);
+    @apply bg-clip-text text-transparent;
+  }
+  .glow-gold {
+    box-shadow: 0 0 30px hsl(43 72% 52% / 0.35), 0 0 60px hsl(43 72% 52% / 0.15);
+  }
+  .border-gold {
+    border-image: linear-gradient(135deg, #d4a843, #f0c040, #b8960c) 1;
+  }
+  .animate-ticker {
+    animation: ticker 35s linear infinite;
+  }
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(43 50% 30%);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(43 60% 45%);
+}
